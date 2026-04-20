@@ -1,0 +1,144 @@
+﻿@model IEnumerable<AIToDoListApp.Models.TodoTask>
+
+<style>
+    .card-box {
+        background: white;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    thead {
+        background-color: #0ea5e9;
+        color: white;
+    }
+
+    td {
+        color: #334155;
+        font-size: 14px;
+    }
+
+        td:first-child {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+    tbody tr:hover {
+        background-color: #f0f9ff;
+    }
+
+    .priority-high {
+        background: #ef4444;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 5px 12px;
+        font-size: 13px;
+    }
+
+    
+
+    .priority-medium {
+        background: #f59e0b;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 5px 12px;
+        font-size: 13px;
+    }
+
+    .priority-low {
+        background: #10b981;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 5px 12px;
+        font-size: 13px;
+    }
+
+    .btn-delete {
+        background: #ef4444;
+        color: white;
+        border-radius: 6px;
+        padding: 4px 10px;
+    }
+
+        .btn-delete:hover {
+            background: #dc2626;
+        }
+
+    .btn-sky {
+        background-color: #0ea5e9;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 5px 12px;
+        font-size: 13px;
+    }
+
+        .btn-sky:hover {
+            background-color: #0284c7; /* darker shade */
+        }
+</style>
+
+<div class="text-center mb-3">
+    <h2>📋 Task List</h2>
+    <a asp-action="Create" class="btn-sky me-1">+ Add Task</a>
+</div>
+
+<div class="card-box">
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Due Date</th>
+                <th>Priority</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@item.Description</td>
+                    <td>@item.DueDate.ToString("dd MMM yyyy hh:mm tt")</td>
+
+                    <td>
+                        @if (item.Priority == "High")
+                        {
+                            <span class="priority-high">High</span>
+                        }
+                        else if (item.Priority == "Medium")
+                        {
+                            <span class="priority-medium">Medium</span>
+                        }
+                        else
+                        {
+                            <span class="priority-low">Low</span>
+                        }
+                    </td>
+
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn-sky me-1">
+                            ✏️ Edit
+                        </a>
+
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn-sky">
+                            🗑 Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
