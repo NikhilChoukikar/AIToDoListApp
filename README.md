@@ -9,7 +9,9 @@ An intelligent task management web application built using **ASP.NET Core MVC** 
 ##<img width="1891" height="868" alt="AIToDoListApp1" src="https://github.com/user-attachments/assets/ac94da6e-cae7-43ca-aec1-6ab7d183c149" />
 
 <br></br>
+<img width="1782" height="868" alt="AIToDoList2" src="https://github.com/user-attachments/assets/ec0de5af-e03a-477d-b8ea-a15aa111e2a9" />
 
+<br></br>
 <img width="1851" height="874" alt="AIToDoList3" src="https://github.com/user-attachments/assets/e1416360-578c-48f0-b6dc-a08644db40bf" />
 
 
